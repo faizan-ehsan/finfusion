@@ -1,0 +1,19 @@
+{
+  "data": [
+    {
+      "id": "7ce1843c-9210-4a4d-a71b-bd464af2e61a",
+      "category": "bills",
+      "period": "monthly",
+      "asset": "USD",
+      "amount": "400.00",
+      "spent": "0.00",
+      "remaining": "400.00",
+      "usedPercent": 0,
+      "overBudget": false
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

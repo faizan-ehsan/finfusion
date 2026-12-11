@@ -1,0 +1,43 @@
+{
+  "data": [
+    {
+      "id": "eac42f46-5267-41bd-899e-1d022a352c09",
+      "name": "6-month deposit",
+      "asset": "PKR",
+      "kind": "term",
+      "status": "open",
+      "balance": "10000.00",
+      "goal": null,
+      "targetDate": null,
+      "progress": null,
+      "term": {
+        "days": 180,
+        "rateBps": 600,
+        "maturesAt": "2027-03-03T12:08:25.455Z",
+        "principal": "10000.00",
+        "accrued": "0.00",
+        "projected": "295.20"
+      },
+      "createdAt": "2026-09-04T12:08:25.456Z",
+      "closedAt": null
+    },
+    {
+      "id": "823e6406-83f9-4d01-9941-b15af141503c",
+      "name": "Hajj fund",
+      "asset": "PKR",
+      "kind": "goal",
+      "status": "open",
+      "balance": "6500.00",
+      "goal": "250000.00",
+      "targetDate": null,
+      "progress": 2,
+      "term": null,
+      "createdAt": "2026-09-04T12:08:25.052Z",
+      "closedAt": null
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

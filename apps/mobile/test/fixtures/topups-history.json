@@ -1,0 +1,80 @@
+{
+  "data": [
+    {
+      "id": "41496733-c380-40b3-9282-ca8fc413fea8",
+      "operatorId": "jazz",
+      "operatorName": "Jazz",
+      "msisdn": "+923001234567",
+      "bundleId": null,
+      "bundleName": null,
+      "international": false,
+      "asset": "PKR",
+      "amount": "200.00",
+      "fee": "0.00",
+      "total": "200.00",
+      "status": "completed",
+      "operatorRef": "TX530C809986",
+      "entryId": "ce7b0a36-30a1-4538-bfca-3d0915a3c188",
+      "createdAt": "2026-09-04T17:54:34.320Z",
+      "replayed": false
+    },
+    {
+      "id": "2230127e-78f6-44f0-b96a-17e6537bf470",
+      "operatorId": "jazz",
+      "operatorName": "Jazz",
+      "msisdn": "+923001234567",
+      "bundleId": null,
+      "bundleName": null,
+      "international": false,
+      "asset": "PKR",
+      "amount": "200.00",
+      "fee": "0.00",
+      "total": "200.00",
+      "status": "completed",
+      "operatorRef": "TXDBFC2442D2",
+      "entryId": "6651e03d-0d6a-4c4a-bafd-2d5a8488cd21",
+      "createdAt": "2026-09-04T12:09:40.982Z",
+      "replayed": false
+    },
+    {
+      "id": "53dfd1ad-17fe-49ab-87a2-98c40e14a9cf",
+      "operatorId": "jazz",
+      "operatorName": "Jazz",
+      "msisdn": "+923001234567",
+      "bundleId": null,
+      "bundleName": null,
+      "international": false,
+      "asset": "PKR",
+      "amount": "200.00",
+      "fee": "0.00",
+      "total": "200.00",
+      "status": "completed",
+      "operatorRef": "TX86B1296D56",
+      "entryId": "c57c0b44-c097-43b7-8566-dcd673aa884b",
+      "createdAt": "2026-09-04T12:09:09.642Z",
+      "replayed": false
+    },
+    {
+      "id": "49cf1947-8764-461c-a392-2828e55a505a",
+      "operatorId": "jazz",
+      "operatorName": "Jazz",
+      "msisdn": "+923001234567",
+      "bundleId": null,
+      "bundleName": null,
+      "international": false,
+      "asset": "PKR",
+      "amount": "200.00",
+      "fee": "0.00",
+      "total": "200.00",
+      "status": "completed",
+      "operatorRef": "TX2F46AD3A5A",
+      "entryId": "57479f34-abee-4971-bde7-e9de69624e36",
+      "createdAt": "2026-09-04T12:08:24.896Z",
+      "replayed": false
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "data": [
+    {
+      "id": "cb9ce162-af9e-4d37-81f9-0a861ee0b589",
+      "kind": "remittance",
+      "direction": "out",
+      "status": "processing",
+      "asset": "USD",
+      "amount": "150.00",
+      "fee": "4.47",
+      "total": "154.47",
+      "from": {
+        "name": "Ayesha Khan",
+        "detail": null,
+        "isSelf": true
+      },
+      "to": {
+        "name": "Fatima Noor",
+        "detail": null,
+        "isSelf": false
+      },
+      "counterparty": "Fatima Noor",
+      "counterpartyDetail": null,
+      "note": "cash_pickup",
+      "occurredAt": "2026-09-04T17:54:35.105Z",
+      "entryId": "295b6c00-6be5-47c9-bb70-3810c8393e86",
+      "category": "US-PK"
+    },
+    {
+      "id": "41496733-c380-40b3-9282-ca8fc413fea8",
+      "kind": "topup",
+      "direction": "out",
+      "status": "completed",
+      "asset": "PKR",
+      "amount": "200.00",
+      "fee": "0.00",
+      "total": "200.00",
+      "from": {
+        "name": "Ayesha Khan",
+        "detail": null,
+        "isSelf": true
+      },
+      "to": {
+        "name": "+923001234567",
+        "detail": null,
+        "isSelf": false
+      },
+      "counterparty": "+923001234567",
+      "counterpartyDetail": null,
+      "note": null,
+      "occurredAt": "2026-09-04T17:54:34.550Z",
+      "entryId": "ce7b0a36-30a1-4538-bfca-3d0915a3c188",
+      "category": "Jazz"
+    },
+    {
+      "id": "3b2ea692-ff2c-4396-be7b-913ab9d05769",
+      "kind": "remittance",
+      "direction": "out",
+      "status": "delivered",
+      "asset": "USD",
+      "amount": "150.00",
+      "fee": "4.47",
+      "total": "154.47",
+      "from": {
+        "name": "Ayesha Khan",
+        "detail": null,
+        "isSelf": true
+      },
+      "to": {
+        "name": "Fatima Noor",
+        "detail": null,
+        "isSelf": false
+      },
+      "counterparty": "Fatima Noor",
+      "counterpartyDetail": null,
+      "note": "cash_pickup",
+      "occurredAt": "2026-09-04T12:15:24.990Z",
+      "entryId": "ea97c90b-38a0-478c-9ce8-92def42bd8a4",
+      "category": "US-PK"
+    },
+    {
+      "id": "2230127e-78f6-44f0-b96a-17e6537bf470",
+      "kind": "topup",
+      "direction": "out",
+      "status": "completed",
+      "asset": "PKR",
+      "amount": "200.00",
+      "fee": "0.00",
+      "total": "200.00",
+      "from": {
+        "name": "Ayesha Khan",
+        "detail": null,
+        "isSelf": true
+      },
+      "to": {
+        "name": "+923001234567",
+        "detail": null,
+        "isSelf": false
+      },
+      "counterparty": "+923001234567",
+      "counterpartyDetail": null,
+      "note": null,
+      "occurredAt": "2026-09-04T12:09:41.028Z",
+      "entryId": "6651e03d-0d6a-4c4a-bafd-2d5a8488cd21",
+      "category": "Jazz"
+    },
+    {
+      "id": "53dfd1ad-17fe-49ab-87a2-98c40e14a9cf",
+      "kind": "topup",
+      "direction": "out",
+      "status": "completed",
+      "asset": "PKR",
+      "amount": "200.00",
+      "fee": "0.00",
+      "total": "200.00",
+      "from": {
+        "name": "Ayesha Khan",
+        "detail": null,
+        "isSelf": true
+      },
+      "to": {
+        "name": "+923001234567",
+        "detail": null,
+        "isSelf": false
+      },
+      "counterparty": "+923001234567",
+      "counterpartyDetail": null,
+      "note": null,
+      "occurredAt": "2026-09-04T12:09:09.793Z",
+      "entryId": "c57c0b44-c097-43b7-8566-dcd673aa884b",
+      "category": "Jazz"
+    },
+    {
+      "id": "49cf1947-8764-461c-a392-2828e55a505a",
+      "kind": "topup",
+      "direction": "out",
+      "status": "completed",
+      "asset": "PKR",
+      "amount": "200.00",
+      "fee": "0.00",
+      "total": "200.00",
+      "from": {
+        "name": "Ayesha Khan",
+        "detail": null,
+        "isSelf": true
+      },
+      "to": {
+        "name": "+923001234567",
+        "detail": null,
+        "isSelf": false
+      },
+      "counterparty": "+923001234567",
+      "counterpartyDetail": null,
+      "note": null,
+      "occurredAt": "2026-09-04T12:08:24.975Z",
+      "entryId": "57479f34-abee-4971-bde7-e9de69624e36",
+      "category": "Jazz"
+    },
+    {
+      "id": "c13838b4-e9bf-4d85-9c3b-f50a4fae36c8",
+      "kind": "bill",
+      "direction": "out",
+      "status": "paid",
+      "asset": "USD",
+      "amount": "3897.12",
+      "fee": "0.00",
+      "total": "3897.12",
+      "from": {
+        "name": "Ayesha Khan",
+        "detail": null,
+        "isSelf": true
+      },
+      "to": {
+        "name": "Metro Power",
+        "detail": null,
+        "isSelf": false
+      },
+      "counterparty": "Metro Power",
+      "counterpartyDetail": null,
+      "note": "00000000001234",
+      "occurredAt": "2026-09-04T12:08:24.752Z",
+      "entryId": "7c3809d4-e94c-4bff-b397-8ed4c7ffef7d",
+      "category": "electricity"
+    },
+    {
+      "id": "27805364-fad5-4c4c-ab6f-b7bbb7c65202",
+      "kind": "payment",
+      "direction": "out",
+      "status": "settled",
+      "asset": "USD",
+      "amount": "1.00",
+      "fee": "0.00",
+      "total": "1.00",
+      "from": {
+        "name": "Ayesha Khan",
+        "detail": null,
+        "isSelf": true
+      },
+      "to": {
+        "name": "Bilal Ahmed",
+        "detail": null,
+        "isSelf": false
+      },
+      "counterparty": "Bilal Ahmed",
+      "counterpartyDetail": null,
+      "note": null,
+      "occurredAt": "2026-09-03T05:50:28.850Z",
+      "entryId": "f1d2384a-ba7a-4c25-b145-5341536284ab",
+      "category": "payout"
+    },
+    {
+      "id": "d3d9fffe-dd85-4cae-b2f7-29c3341a516b",
+      "kind": "payment",
+      "direction": "out",
+      "status": "settled",
+      "asset": "USD",
+      "amount": "3.00",
+      "fee": "0.00",
+      "total": "3.00",
+      "from": {
+        "name": "Ayesha Khan",
+        "detail": null,
+        "isSelf": true
+      },
+      "to": {
+        "name": "Bilal Ahmed",
+        "detail": null,
+        "isSelf": false
+      },
+      "counterparty": "Bilal Ahmed",
+      "counterpartyDetail": null,
+      "note": "groceries",
+      "occurredAt": "2026-09-03T05:50:23.797Z",
+      "entryId": "eba1d258-9d6c-44b5-b885-73fbe7de4fab",
+      "category": "p2p"
+    },
+    {
+      "id": "578f0e98-4fd6-4806-9871-bbb064495c21",
+      "kind": "payment",
+      "direction": "out",
+      "status": "settled",
+      "asset": "USD",
+      "amount": "2.00",
+      "fee": "0.00",
+      "total": "2.00",
+      "from": {
+        "name": "Ayesha Khan",
+        "detail": null,
+        "isSelf": true
+      },
+      "to": {
+        "name": "Sana Malik",
+        "detail": null,
+        "isSelf": false
+      },
+      "counterparty": "Sana Malik",
+      "counterpartyDetail": null,
+      "note": null,
+      "occurredAt": "2026-09-03T05:50:19.644Z",
+      "entryId": "a4d9cd5b-beaa-4a19-b2a2-c24f84d10250",
+      "category": "payout"
+    }
+  ],
+  "meta": {
+    "nextCursor": "MjAyNi0wOS0wM1QwNTo1MDoxOS42NDRafDU3OGYwZTk4LTRmZDYtNDgwNi05ODcxLWJiYjA2NDQ5NWMyMQ",
+    "hasMore": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  // Emitting only. `tsconfig.json` describes the **whole** of `src`, including
+  // specs; this is the narrower config that keeps test code out of `dist/`.
+  //
+  // The roles used to be the other way round — `tsconfig.json` excluded specs
+  // and a separate `tsconfig.typecheck.json` added them back — and that had a
+  // cost beyond tidiness. Every tool that discovers configs finds
+  // `tsconfig.json`: eslint's project service did, could not see a single spec
+  // file, and reported forty parse errors instead of linting them.
+  //
+  // A config that tools discover should describe the source. The build is the
+  // special case, so the build gets the special file.
+  "extends": "./tsconfig.json",
+  "exclude": ["src/**/__tests__/**", "src/**/*.spec.ts", "src/**/*.test.ts"]
+}

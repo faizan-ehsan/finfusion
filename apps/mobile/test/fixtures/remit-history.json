@@ -1,0 +1,158 @@
+{
+  "data": [
+    {
+      "id": "cb9ce162-af9e-4d37-81f9-0a861ee0b589",
+      "corridorId": "US-PK",
+      "sendAsset": "USD",
+      "receiveAsset": "PKR",
+      "delivery": "cash_pickup",
+      "sendAmount": "150.00",
+      "fee": "4.47",
+      "receiveAmount": "40096.42",
+      "rate": "275.52",
+      "recipientName": "Fatima Noor",
+      "recipientDetail": "+923001234567",
+      "status": "processing",
+      "partnerRef": null,
+      "complianceReason": null,
+      "failureReason": null,
+      "createdAt": "2026-09-04T17:54:35.105Z",
+      "deliveredAt": null,
+      "timeline": [
+        {
+          "status": "funded",
+          "stage": "Funded",
+          "reason": null,
+          "at": "2026-09-04T17:54:35.262Z"
+        },
+        {
+          "status": "processing",
+          "stage": "Sent to partner",
+          "reason": null,
+          "at": "2026-09-04T17:55:35.456Z"
+        }
+      ],
+      "stages": [
+        "Funded",
+        "Compliance checks",
+        "Sent to partner",
+        "Ready for collection"
+      ]
+    },
+    {
+      "id": "3b2ea692-ff2c-4396-be7b-913ab9d05769",
+      "corridorId": "US-PK",
+      "sendAsset": "USD",
+      "receiveAsset": "PKR",
+      "delivery": "cash_pickup",
+      "sendAmount": "150.00",
+      "fee": "4.47",
+      "receiveAmount": "40099.33",
+      "rate": "275.54",
+      "recipientName": "Fatima Noor",
+      "recipientDetail": "+923001234567",
+      "status": "delivered",
+      "partnerRef": "FXB3B81564F0",
+      "complianceReason": null,
+      "failureReason": null,
+      "createdAt": "2026-09-04T12:09:41.462Z",
+      "deliveredAt": "2026-09-04T12:15:24.990Z",
+      "timeline": [
+        {
+          "status": "funded",
+          "stage": "Funded",
+          "reason": null,
+          "at": "2026-09-04T12:09:41.672Z"
+        },
+        {
+          "status": "processing",
+          "stage": "Sent to partner",
+          "reason": null,
+          "at": "2026-09-04T12:13:39.798Z"
+        },
+        {
+          "status": "delivered",
+          "stage": "Ready for collection",
+          "reason": null,
+          "at": "2026-09-04T12:15:24.990Z"
+        }
+      ],
+      "stages": [
+        "Funded",
+        "Compliance checks",
+        "Sent to partner",
+        "Ready for collection"
+      ]
+    },
+    {
+      "id": "04e4e9a0-1aaf-4c02-92d8-96c43f8b227e",
+      "corridorId": "GB-PK",
+      "sendAsset": "GBP",
+      "receiveAsset": "PKR",
+      "delivery": "cash_pickup",
+      "sendAmount": "150.00",
+      "fee": "3.89",
+      "receiveAmount": "51734.62",
+      "rate": "354.08",
+      "recipientName": "Fatima Noor",
+      "recipientDetail": "+923001234567",
+      "status": "failed",
+      "partnerRef": null,
+      "complianceReason": null,
+      "failureReason": "Insufficient funds in LIABILITY:USER:d9f93046-6a9b-4345-a6c7-567061ed5fb4:GBP:AVAILABLE: balance 0, needs 15389",
+      "createdAt": "2026-09-04T12:09:22.709Z",
+      "deliveredAt": null,
+      "timeline": [
+        {
+          "status": "failed",
+          "stage": "Funding",
+          "reason": "Insufficient funds in LIABILITY:USER:d9f93046-6a9b-4345-a6c7-567061ed5fb4:GBP:AVAILABLE: balance 0, needs 15389",
+          "at": "2026-09-04T12:09:22.751Z"
+        }
+      ],
+      "stages": [
+        "Funded",
+        "Compliance checks",
+        "Sent to partner",
+        "Ready for collection"
+      ]
+    },
+    {
+      "id": "141af3d7-f850-4aca-b538-1bc49f0e4d58",
+      "corridorId": "GB-PK",
+      "sendAsset": "GBP",
+      "receiveAsset": "PKR",
+      "delivery": "cash_pickup",
+      "sendAmount": "150.00",
+      "fee": "3.89",
+      "receiveAmount": "51734.62",
+      "rate": "354.08",
+      "recipientName": "Fatima Noor",
+      "recipientDetail": "+923001234567",
+      "status": "failed",
+      "partnerRef": null,
+      "complianceReason": null,
+      "failureReason": "Insufficient funds in LIABILITY:USER:d9f93046-6a9b-4345-a6c7-567061ed5fb4:GBP:AVAILABLE: balance 0, needs 15389",
+      "createdAt": "2026-09-04T12:09:10.037Z",
+      "deliveredAt": null,
+      "timeline": [
+        {
+          "status": "failed",
+          "stage": "Funding",
+          "reason": "Insufficient funds in LIABILITY:USER:d9f93046-6a9b-4345-a6c7-567061ed5fb4:GBP:AVAILABLE: balance 0, needs 15389",
+          "at": "2026-09-04T12:09:10.111Z"
+        }
+      ],
+      "stages": [
+        "Funded",
+        "Compliance checks",
+        "Sent to partner",
+        "Ready for collection"
+      ]
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

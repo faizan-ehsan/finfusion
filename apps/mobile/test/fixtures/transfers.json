@@ -1,0 +1,173 @@
+{
+  "data": [
+    {
+      "id": "85408cd6-793c-4a8f-8a62-6efd0e8cef5a",
+      "rail": "instant",
+      "status": "settled",
+      "asset": "USD",
+      "amount": "10.00",
+      "fee": "0.00",
+      "total": "10.00",
+      "beneficiary": {
+        "iban": "PK36SCBL0000001123456702",
+        "formatted": "PK36 SCBL 0000 0011 2345 6702",
+        "title": "Bilal Qureshi",
+        "bank": "Meezan Bank"
+      },
+      "externalRef": "RST-E21CD87EEAFC",
+      "etaAt": "2026-08-13T18:53:55.288Z",
+      "failureReason": null,
+      "createdAt": "2026-08-13T18:53:54.289Z",
+      "timeline": [
+        {
+          "status": "initiated",
+          "reason": "via instant",
+          "at": "2026-08-13T18:53:54.353Z"
+        },
+        {
+          "status": "settled",
+          "reason": "settled by the rail",
+          "at": "2026-08-13T18:53:55.633Z"
+        }
+      ]
+    },
+    {
+      "id": "c596a560-e566-4b27-b540-999f9b4f5760",
+      "rail": "wire",
+      "status": "settled",
+      "asset": "USD",
+      "amount": "1200.00",
+      "fee": "5.00",
+      "total": "1205.00",
+      "beneficiary": {
+        "iban": "PK66HABB0000001234567890",
+        "formatted": "PK66 HABB 0000 0012 3456 7890",
+        "title": "Fatima Raza",
+        "bank": "Habib Bank Limited"
+      },
+      "externalRef": "WIR-78F42A652F8D",
+      "etaAt": "2026-08-03T22:38:24.032Z",
+      "failureReason": null,
+      "createdAt": "2026-08-03T22:38:21.034Z",
+      "timeline": [
+        {
+          "status": "initiated",
+          "reason": "via wire",
+          "at": "2026-08-03T22:38:21.086Z"
+        },
+        {
+          "status": "processing",
+          "reason": "accepted by the rail",
+          "at": "2026-08-03T22:38:23.279Z"
+        },
+        {
+          "status": "settled",
+          "reason": "settled by the rail",
+          "at": "2026-08-03T22:38:27.349Z"
+        }
+      ]
+    },
+    {
+      "id": "7145f235-5241-43b5-b7bb-12d25cc9ed8c",
+      "rail": "instant",
+      "status": "settled",
+      "asset": "USD",
+      "amount": "90.00",
+      "fee": "0.00",
+      "total": "90.00",
+      "beneficiary": {
+        "iban": "PK66HABB0000001234567890",
+        "formatted": "PK66 HABB 0000 0012 3456 7890",
+        "title": "Fatima Raza",
+        "bank": "Habib Bank Limited"
+      },
+      "externalRef": "RST-A5B24A21244D",
+      "etaAt": "2026-08-03T22:38:21.923Z",
+      "failureReason": null,
+      "createdAt": "2026-08-03T22:38:20.926Z",
+      "timeline": [
+        {
+          "status": "initiated",
+          "reason": "via instant",
+          "at": "2026-08-03T22:38:20.996Z"
+        },
+        {
+          "status": "settled",
+          "reason": "settled by the rail",
+          "at": "2026-08-03T22:38:22.307Z"
+        }
+      ]
+    },
+    {
+      "id": "056033a9-d819-4b02-9932-418c2f89d61d",
+      "rail": "wire",
+      "status": "settled",
+      "asset": "USD",
+      "amount": "1200.00",
+      "fee": "5.00",
+      "total": "1205.00",
+      "beneficiary": {
+        "iban": "PK66HABB0000001234567890",
+        "formatted": "PK66 HABB 0000 0012 3456 7890",
+        "title": "Fatima Raza",
+        "bank": "Habib Bank Limited"
+      },
+      "externalRef": "WIR-358BD37593B8",
+      "etaAt": "2026-08-03T22:33:38.872Z",
+      "failureReason": null,
+      "createdAt": "2026-08-03T22:33:35.873Z",
+      "timeline": [
+        {
+          "status": "initiated",
+          "reason": "via wire",
+          "at": "2026-08-03T22:33:35.920Z"
+        },
+        {
+          "status": "processing",
+          "reason": "accepted by the rail",
+          "at": "2026-08-03T22:33:38.323Z"
+        },
+        {
+          "status": "settled",
+          "reason": "settled by the rail",
+          "at": "2026-08-03T22:33:42.430Z"
+        }
+      ]
+    },
+    {
+      "id": "0c1ecfeb-9c15-4f44-8293-0087eec39657",
+      "rail": "instant",
+      "status": "settled",
+      "asset": "USD",
+      "amount": "90.00",
+      "fee": "0.00",
+      "total": "90.00",
+      "beneficiary": {
+        "iban": "PK66HABB0000001234567890",
+        "formatted": "PK66 HABB 0000 0012 3456 7890",
+        "title": "Fatima Raza",
+        "bank": "Habib Bank Limited"
+      },
+      "externalRef": "RST-F543F9DE25A8",
+      "etaAt": "2026-08-03T22:33:36.615Z",
+      "failureReason": null,
+      "createdAt": "2026-08-03T22:33:35.617Z",
+      "timeline": [
+        {
+          "status": "initiated",
+          "reason": "via instant",
+          "at": "2026-08-03T22:33:35.711Z"
+        },
+        {
+          "status": "settled",
+          "reason": "settled by the rail",
+          "at": "2026-08-03T22:33:37.357Z"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "id": "26c03357-122f-4aa6-aedc-6e1191d9b782",
+      "billerId": "metro-power",
+      "billerName": "Metro Power",
+      "category": "electricity",
+      "reference": "00000000001234",
+      "nickname": "Home electricity",
+      "createdAt": "2026-09-04T12:08:24.796Z"
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

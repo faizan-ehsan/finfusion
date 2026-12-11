@@ -1,0 +1,63 @@
+/* AUTO-GENERATED from tokens.json — do not edit by hand. Run: pnpm --filter @finfusion/ui gen:css */
+:root {
+    --color-bg: #FFFFFF;
+    --color-surface: #F7F8FA;
+    --color-surface2: #EEF1F5;
+    --color-border: #E2E6EC;
+    --color-text: #0B0E14;
+    --color-text-muted: #5B6472;
+    --color-primary: #2563EB;
+    --color-primary-fg: #FFFFFF;
+    --color-success: #12894C;
+    --color-danger: #D92D20;
+    --color-warning: #B25E09;
+    --color-info: #0E7490;
+    --color-demo: #7C3AED;
+    --space-0: 0px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-0_5: 2px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+    --elevation-e0: none;
+    --elevation-e1: 0 1px 2px rgba(0,0,0,0.06);
+    --elevation-e2: 0 4px 12px rgba(0,0,0,0.08);
+    --elevation-e3: 0 12px 32px rgba(0,0,0,0.12);
+    --duration-fast: 150ms;
+    --duration-base: 250ms;
+    --duration-slow: 400ms;
+    --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --font-sans: Inter, system-ui, sans-serif;
+    --font-urdu: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+    --color-bg: #0B0E14;
+    --color-surface: #141925;
+    --color-surface2: #1C2333;
+    --color-border: #26304A;
+    --color-text: #EAF0FA;
+    --color-text-muted: #95A1B5;
+    --color-primary: #3B82F6;
+    --color-primary-fg: #FFFFFF;
+    --color-success: #2ECC71;
+    --color-danger: #FF5A52;
+    --color-warning: #F5A623;
+    --color-info: #22D3EE;
+    --color-demo: #A78BFA;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+}

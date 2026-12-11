@@ -1,0 +1,6 @@
+{
+  // Emitting only: keeps specs out of `dist/` (the money, payments and platform
+  // pattern). `tsconfig.json` stays the complete config so `typecheck` checks them.
+  "extends": "./tsconfig.json",
+  "exclude": ["src/**/__tests__/**", "src/**/*.spec.ts", "src/**/*.test.ts"]
+}

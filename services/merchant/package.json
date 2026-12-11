@@ -1,0 +1,41 @@
+{
+  "name": "@finfusion/merchant-service",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Merchant suite (M06): merchants, KYB, team roles, API keys, hosted checkout, payments and refunds, webhooks, invoicing, subscriptions, settlement with reserves, and disputes.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ../../scripts/copy-assets.mjs .",
+    "dev": "tsx watch --conditions development src/main.ts",
+    "start": "node --env-file=../../.env dist/main.js",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@finfusion/config": "workspace:*",
+    "@finfusion/dto": "workspace:*",
+    "@finfusion/events": "workspace:*",
+    "@finfusion/ledger-kit": "workspace:*",
+    "@finfusion/persistence": "workspace:*",
+    "@finfusion/platform": "workspace:*",
+    "@nestjs/common": "^10.4.4",
+    "@nestjs/core": "^10.4.4",
+    "@nestjs/platform-express": "^10.4.4",
+    "@nestjs/swagger": "^7.4.2",
+    "@nestjs/throttler": "^6.2.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "drizzle-orm": "^0.33.0",
+    "postgres": "^3.4.4",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2",
+    "vitest": "^2.1.1"
+  }
+}

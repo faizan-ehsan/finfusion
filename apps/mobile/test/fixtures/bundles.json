@@ -1,0 +1,107 @@
+{
+  "data": [
+    {
+      "id": "jazz-daily-data",
+      "operatorId": "jazz",
+      "name": "Daily Data",
+      "kind": "data",
+      "summary": "1.5 GB for 24 hours",
+      "validityDays": 1,
+      "price": "1.50"
+    },
+    {
+      "id": "jazz-weekly-hybrid",
+      "operatorId": "jazz",
+      "name": "Weekly All-in-One",
+      "kind": "hybrid",
+      "summary": "6 GB + 300 mins + 500 SMS",
+      "validityDays": 7,
+      "price": "3.50"
+    },
+    {
+      "id": "jazz-monthly-data",
+      "operatorId": "jazz",
+      "name": "Monthly Data",
+      "kind": "data",
+      "summary": "25 GB, 30 days",
+      "validityDays": 30,
+      "price": "12.00"
+    },
+    {
+      "id": "zong-weekly-data",
+      "operatorId": "zong",
+      "name": "Weekly Data",
+      "kind": "data",
+      "summary": "8 GB, 7 days",
+      "validityDays": 7,
+      "price": "3.00"
+    },
+    {
+      "id": "zong-monthly-hybrid",
+      "operatorId": "zong",
+      "name": "Super Monthly",
+      "kind": "hybrid",
+      "summary": "30 GB + 1000 mins",
+      "validityDays": 30,
+      "price": "15.00"
+    },
+    {
+      "id": "telenor-calls",
+      "operatorId": "telenor-pk",
+      "name": "Talk Weekly",
+      "kind": "calls",
+      "summary": "500 on-net mins",
+      "validityDays": 7,
+      "price": "2.50"
+    },
+    {
+      "id": "telenor-monthly-data",
+      "operatorId": "telenor-pk",
+      "name": "Monthly Internet",
+      "kind": "data",
+      "summary": "20 GB, 30 days",
+      "validityDays": 30,
+      "price": "11.00"
+    },
+    {
+      "id": "ufone-sms",
+      "operatorId": "ufone",
+      "name": "SMS Bucket",
+      "kind": "sms",
+      "summary": "1500 SMS, 7 days",
+      "validityDays": 7,
+      "price": "1.00"
+    },
+    {
+      "id": "ufone-monthly-hybrid",
+      "operatorId": "ufone",
+      "name": "Super Card",
+      "kind": "hybrid",
+      "summary": "15 GB + 800 mins",
+      "validityDays": 30,
+      "price": "14.00"
+    },
+    {
+      "id": "etisalat-visitor",
+      "operatorId": "etisalat-ae",
+      "name": "Visitor Data",
+      "kind": "data",
+      "summary": "10 GB, 14 days",
+      "validityDays": 14,
+      "price": "25.00"
+    },
+    {
+      "id": "vodafone-roam",
+      "operatorId": "vodafone-uk",
+      "name": "Roaming Pack",
+      "kind": "data",
+      "summary": "12 GB in 40 countries",
+      "validityDays": 30,
+      "price": "30.00"
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

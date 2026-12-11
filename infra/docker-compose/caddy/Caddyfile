@@ -1,0 +1,29 @@
+# Local HTTPS from day 0 (M00 §9).
+#
+# `local_certs` makes Caddy its own certificate authority: it issues a
+# certificate for localhost signed by a root it generates on first start
+# (kept in ../volumes/caddy). Browsers warn until that root is trusted — run
+# `docker compose exec caddy caddy trust` once, or accept the warning; it is a
+# development certificate and never leaves this machine.
+{
+	local_certs
+	admin off
+}
+
+https://localhost:8443 {
+	encode gzip
+
+	# The API and its WebSocket upgrades go to the gateway; everything else is
+	# the Next.js web app. Both run on the host, not in compose (ADR-020).
+	handle /api/* {
+		reverse_proxy host.docker.internal:8080
+	}
+	handle /ws/* {
+		reverse_proxy host.docker.internal:8080
+	}
+	handle {
+		reverse_proxy host.docker.internal:3000
+	}
+
+	header Strict-Transport-Security "max-age=31536000"
+}

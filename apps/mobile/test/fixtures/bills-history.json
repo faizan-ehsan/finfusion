@@ -1,0 +1,30 @@
+{
+  "data": [
+    {
+      "id": "c13838b4-e9bf-4d85-9c3b-f50a4fae36c8",
+      "billerId": "metro-power",
+      "billerName": "Metro Power",
+      "category": "electricity",
+      "reference": "00000000001234",
+      "customerName": "Fatima Siddiqui",
+      "period": "2026-09",
+      "asset": "USD",
+      "amount": "3897.12",
+      "surcharge": "0.00",
+      "fee": "0.00",
+      "total": "3897.12",
+      "dueDate": "2026-09-23T00:00:00.000Z",
+      "overdue": false,
+      "alreadyPaid": false,
+      "status": "paid",
+      "entryId": "7c3809d4-e94c-4bff-b397-8ed4c7ffef7d",
+      "paidAt": "2026-09-04T12:08:24.752Z",
+      "createdAt": "2026-09-04T12:08:24.561Z",
+      "replayed": false
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

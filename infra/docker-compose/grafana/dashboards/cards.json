@@ -1,0 +1,598 @@
+{
+  "title": "FinFusion \u2014 Cards (M05)",
+  "uid": "finfusion-cards",
+  "tags": [
+    "finfusion",
+    "cards",
+    "m05"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "description": "M05 \u00a79 names three signals \u2014 auth approve/decline rate, 3DS challenge rate, capture latency \u2014 and this dashboard charts all three, plus the four numbers a card operator reaches for the moment one of them moves.\n\nA note on what these can and cannot tell you. Every authorization here comes from the card network simulator, so the decline mix is a statement about our controls engine, not about real cardholder behaviour. That makes the dashboard a good test oracle and a poor fraud signal, and the distinction matters before anyone treats a decline spike as an incident.\n\nPrometheus scrapes card-issuing on 3008. That line was added to prometheus.yml at the same time as this file, and adding it revealed that payments (3007) had never been in the list at all \u2014 so the M04 panels on the payments dashboard had been charting series nothing collected. Panels and scrape config are two halves of one job; shipping one without the other produces a dashboard that looks healthy because it is empty.",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Authorization decisions per second",
+      "description": "M05 \u00a79, 'auth approve/decline rate' \u2014 the volume half. Approved and declined together, because a drop in the total is a broken authorization path while a drop in approvals alone is a control doing its job.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(finfusion_card_authorizations_total[5m]))",
+          "legendFormat": "decisions/sec",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 3,
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Approval rate",
+      "description": "M05 \u00a79, 'auth approve/decline rate' \u2014 the ratio half. Both halves come from one counter with an `outcome` label, so this is a single series divided by itself rather than two independently-reset counters compared and hoped over.\n\nThe denominator is clamped: with no traffic the rate is 0/0, and an unclamped division paints the panel red on an idle system, which trains people to ignore it.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(finfusion_card_authorizations_total{outcome=\"approved\"}[5m])) / clamp_min(sum(rate(finfusion_card_authorizations_total[5m])), 0.0001)",
+          "legendFormat": "approved",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.7
+              },
+              {
+                "color": "green",
+                "value": 0.9
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "3DS challenge rate",
+      "description": "M05 \u00a79, '3DS challenge rate'. Challenges issued as a share of authorization attempts.\n\nThe denominator is not simply `authorizations_total`. A challenge that expires or is failed declines the authorization by writing the row directly and never increments the decision counter, so those attempts would be missing from the bottom of the fraction and the rate would read high. Adding them back is the difference between a number and a correct number.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(finfusion_card_3ds_total{outcome=\"issued\"}[5m])) / clamp_min(sum(rate(finfusion_card_authorizations_total[5m])) + sum(rate(finfusion_card_3ds_total{outcome=~\"expired|failed\"}[5m])), 0.0001)",
+          "legendFormat": "challenged",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.4
+              },
+              {
+                "color": "red",
+                "value": 0.75
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Capture delay p95",
+      "description": "M05 \u00a79, 'capture latency'. Seconds from an authorization being approved to the merchant capturing it \u2014 not how long our capture endpoint takes, which is a few milliseconds and tells nobody anything.\n\nThis is the window during which a cardholder's money is held and unavailable. The seven-day expiry is the bound; a p95 approaching it means holds are aging out rather than being captured, and the balance people see is wrong for a week.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(finfusion_card_capture_delay_seconds_bucket[30m])))",
+          "legendFormat": "p95",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 86400
+              },
+              {
+                "color": "red",
+                "value": 259200
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Declines by reason",
+      "description": "The panel that turns an alert into an answer. 'Declines are up' is a page; 'declines are up and they are all `limit_exceeded`' is a limit somebody set too low, and `control_blocked` climbing is usually a channel toggle a user flipped and forgot.\n\n`decline_code` is a closed set from the controls engine, so this stays bounded \u2014 no card id, no user id, no amount ever becomes a label.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      },
+      "targets": [
+        {
+          "expr": "sum by (decline_code) (rate(finfusion_card_authorizations_total{outcome=\"declined\"}[5m]))",
+          "legendFormat": "{{decline_code}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 3,
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Decisions by channel",
+      "description": "online, pos, atm, contactless. The channel mix is how you tell a simulator problem from a product one: a single channel going to zero is one code path, all four falling together is the authorization endpoint.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 5
+      },
+      "targets": [
+        {
+          "expr": "sum by (channel, outcome) (rate(finfusion_card_authorizations_total[5m]))",
+          "legendFormat": "{{channel}} \u2014 {{outcome}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 3,
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "3DS outcomes",
+      "description": "issued, verified, expired, failed. `issued` minus `verified` is the abandonment: people who were challenged and walked away, which is a checkout losing sales rather than an error anyone will see in a log.\n\nA rising `expired` line specifically means the challenge window is too short for how the UI presents it.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 13
+      },
+      "targets": [
+        {
+          "expr": "sum by (outcome) (rate(finfusion_card_3ds_total[5m]))",
+          "legendFormat": "{{outcome}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 3,
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Capture delay percentiles",
+      "description": "The same histogram as the p95 stat, with p50 and p99 for shape. A p50 near zero with a p99 in days is healthy \u2014 most merchants capture immediately and a few hold. A p50 that lifts off the floor is every merchant getting slower, which is us.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 13
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(finfusion_card_capture_delay_seconds_bucket[30m])))",
+          "legendFormat": "p50",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(finfusion_card_capture_delay_seconds_bucket[30m])))",
+          "legendFormat": "p95",
+          "refId": "B"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(finfusion_card_capture_delay_seconds_bucket[30m])))",
+          "legendFormat": "p99",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Decision latency vs the 50ms budget",
+      "description": "P05 \u00a7Backend budgets an authorization decision at under 50ms. The solid lines are that claim, measured: loading the card, its controls and its limits, then evaluating them. The dashed line is the whole authorization including the ledger hold \u2014 a different claim, with a different owner.\n\nThe two are charted together because they were once the same metric, and that was wrong. `finfusion_card_decision_seconds` used to wrap the entire handler, cross-service ledger write included, so a metric named for the 50ms budget could never be inside it. `k6/card-authorize.js` reported a decision p95 of 200ms against an end-to-end p95 of 182ms \u2014 a subset larger than its superset, which is the arithmetic telling you the span is wrong.\n\nA rise in the solid lines is the database read in front of the evaluation; the evaluation itself is a pure function. A rise in the dashed line with flat solid lines is the ledger, not this service.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 21
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(finfusion_card_decision_seconds_bucket[5m])))",
+          "legendFormat": "p95",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(finfusion_card_decision_seconds_bucket[5m])))",
+          "legendFormat": "p99",
+          "refId": "B"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(finfusion_card_authorize_seconds_bucket[5m])))",
+          "legendFormat": "end-to-end p95 (with the ledger hold)",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 4,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.05
+              },
+              {
+                "color": "red",
+                "value": 0.15
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Money held against open authorizations",
+      "description": "Minor units currently held, by asset. This answers the most common card support question there is \u2014 'why is my available balance lower than my ledger balance' \u2014 and it is a gauge because holds are released as well as taken.\n\nA floor that stops returning towards zero means captures or voids have stopped arriving and money is being held that nobody is going to take.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 21
+      },
+      "targets": [
+        {
+          "expr": "sum by (asset) (finfusion_card_open_hold_minor)",
+          "legendFormat": "{{asset}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Cards issued by type",
+      "description": "virtual, disposable, physical. Volume, not health \u2014 but a type that stops being issued entirely is usually a form that started failing validation, which produces a 400 nobody is watching.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 29
+      },
+      "targets": [
+        {
+          "expr": "sum by (type) (rate(finfusion_cards_issued_total[15m]))",
+          "legendFormat": "{{type}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 4,
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "PAN reveals",
+      "description": "Every reveal is step-up gated (ADR-012), so this is not a security control \u2014 it is the audit signal that says how often the vault is being opened.\n\nIt is on the dashboard rather than only in the audit log because a rate is a shape and a log is a haystack: a single account revealing repeatedly shows up here as a step change long before anyone thinks to go looking for it.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 29
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(finfusion_card_reveals_total[15m]))",
+          "legendFormat": "reveals/sec",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 4,
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "type": "row",
+      "title": "Event outbox",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 37
+      },
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Events delivered per second",
+      "description": "The transactional outbox drains here. Every domain event in this service is written in the same transaction as the state change and relayed afterwards, so this line is the whole event system moving.\n\nA flat zero while the service is busy means the relay loop has stopped \u2014 which produces no errors at all, just events that never arrive.",
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 38
+      },
+      "targets": [
+        {
+          "expr": "sum by (topic) (rate(finfusion_card_outbox_delivered_total[5m]))",
+          "legendFormat": "{{topic}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 3,
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Delivery failures per second",
+      "description": "Failures are retried, so a transient bump is the system working. A sustained rate with a flat delivered line is a sink that is down and a backlog that has not grown large enough to notice yet.",
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 38
+      },
+      "targets": [
+        {
+          "expr": "sum by (topic) (rate(finfusion_card_outbox_delivery_failures_total[5m]))",
+          "legendFormat": "{{topic}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 3,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.01
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "Outbox backlog",
+      "description": "Undelivered events, and ones that exhausted their retries. Pending should return to zero between relay passes; any dead-lettered row is an event that will never arrive and needs a person, which is why the threshold is 1.",
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 38
+      },
+      "targets": [
+        {
+          "expr": "finfusion_card_outbox_pending",
+          "legendFormat": "pending",
+          "refId": "A"
+        },
+        {
+          "expr": "finfusion_card_outbox_dead_lettered",
+          "legendFormat": "dead-lettered",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 17,
+      "type": "stat",
+      "title": "Expired holds the job has given up on",
+      "description": "Expired authorizations the release job parked after 8 failed attempts. Each one is a cardholder's money held past the seven days the product promises, which the system has stopped trying to return on its own \u2014 so any value above zero needs a person. Before P5.10 there was no cap: the job retried the same failures every tick, and fifty of them were enough to stop expiry for everyone. The reason for each is in cards.authorizations.release_error.",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 45
+      },
+      "targets": [
+        {
+          "expr": "finfusion_card_expiry_stuck",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        }
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    }
+  ]
+}

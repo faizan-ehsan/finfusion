@@ -1,0 +1,83 @@
+import type { OpsMessageKey } from './ops-en';
+
+/**
+ * The console's compliance pages in Urdu (Phase 0–7 audit), merged into `ur.ts`.
+ */
+export const opsUr: Record<OpsMessageKey, string> = {
+
+  // --- Compliance dashboard (admin #1) ---
+  'o.dash.loadFailed': 'جائزہ قطار لوڈ نہیں ہو سکی۔',
+  'o.dash.title': 'کمپلائنس ڈیش بورڈ',
+  'o.dash.subtitle': 'سینڈ باکس موڈ میں شناختی تصدیق کی سرگرمی کا جائزہ۔',
+  'o.dash.awaiting': 'جائزے کے منتظر',
+  'o.dash.pipeline': 'KYC نظام',
+  'o.dash.live': 'فعال',
+  'o.dash.env': 'ماحول',
+  'o.dash.sandbox': 'سینڈ باکس',
+  'o.dash.queue': 'KYC جائزہ قطار',
+  'o.dash.loading': 'کیسز لوڈ ہو رہے ہیں…',
+  'o.dash.none': 'اس وقت کوئی کیس فیصلے کا منتظر نہیں۔',
+  'o.dash.one': '1 کیس کو کمپلائنس فیصلے کی ضرورت ہے۔',
+  'o.dash.many': '{{count}} کیسز کو کمپلائنس فیصلے کی ضرورت ہے۔',
+  'o.dash.open': 'قطار کھولیں',
+
+  // --- Review queues (admin #2, #4) ---
+  'o.q.kycTitle': 'KYC جائزہ قطار',
+  'o.q.kycSubtitle': 'ذاتی شناخت کے کیسز جو کمپلائنس فیصلے کے منتظر ہیں۔',
+  'o.q.kybTitle': 'KYB جائزہ قطار',
+  'o.q.kybSubtitle': 'کاروباری تصدیق کے کیسز — دستاویزات اور اصل مالکان کا جائزہ۔',
+  'o.q.loadFailed': 'جائزہ قطار لوڈ نہیں ہو سکی۔',
+  'o.q.refresh': 'تازہ کریں',
+  'o.q.awaiting': 'جائزے کے منتظر',
+  'o.q.clearKyc': 'KYC قطار خالی ہے۔',
+  'o.q.clearKyb': 'KYB قطار خالی ہے۔',
+  'o.q.case': 'کیس {{id}}',
+  'o.q.business': 'کاروبار · کیس {{id}} · مالک {{owner}}',
+  'o.q.personal': '{{tier}} · صارف {{user}}',
+  'o.q.risk': 'خطرے کا اسکور {{score}}',
+
+  // --- Case review (admin #3, #5) ---
+  'o.cr.loadFailed': 'کیس لوڈ نہیں ہو سکا۔',
+  'o.cr.reasonNeeded': 'براہ کرم اس فیصلے کی مختصر وجہ لکھیں۔',
+  'o.cr.defaultReason': 'جائزے کے بعد منظور',
+  'o.cr.failed': 'فیصلہ محفوظ نہیں ہو سکا۔',
+  'o.cr.backKyc': 'KYC قطار پر واپس',
+  'o.cr.backKyb': 'KYB قطار پر واپس',
+  'o.cr.titleKyc': 'KYC کیس {{id}}',
+  'o.cr.titleKyb': 'KYB کیس {{id}}',
+  'o.cr.business': 'کاروباری تصدیق · مرچنٹ {{merchant}} · کیس {{id}}',
+  'o.cr.tier': 'مطلوبہ درجہ {{tier}}',
+  'o.cr.risk': 'خطرے کا اسکور',
+  'o.cr.liveness': 'زندہ تصدیق',
+  'o.cr.na': 'لاگو نہیں',
+  'o.cr.passed': 'کامیاب',
+  'o.cr.failedCheck': 'ناکام',
+  'o.cr.documents': 'دستاویزات',
+  'o.cr.docsOf': '{{total}} میں سے {{ok}}',
+  'o.cr.missing': 'موجود نہیں',
+  'o.cr.received': 'موصول',
+  'o.cr.unreadable': 'ناقابلِ مطالعہ',
+  'o.cr.note': 'نوٹ: {{reason}}',
+  'o.cr.reason': 'فیصلے کی وجہ',
+  'o.cr.reasonHint': '(مسترد کرنے یا معلومات مانگنے کے لیے لازمی)',
+  'o.cr.reasonPh': 'مثلاً دستاویز دھندلی ہے، دوبارہ اپ لوڈ کریں…',
+  'o.cr.approve': 'منظور کریں',
+  'o.cr.reject': 'مسترد کریں',
+  'o.cr.moreInfo': 'معلومات مانگیں',
+
+  // --- Ledger explorer (admin #6) ---
+  'o.lg.loadFailed': 'لیجر لوڈ نہیں ہو سکا۔',
+  'o.lg.title': 'لیجر ایکسپلورر',
+  'o.lg.subtitle': 'صرف اضافہ ہونے والا روزنامچہ — ہر اندراج ہر کرنسی میں متوازن ہے۔',
+  'o.lg.type': 'اندراج کی قسم',
+  'o.lg.allTypes': 'تمام اقسام',
+  'o.lg.refresh': 'تازہ کریں',
+  'o.lg.ok': 'مجموعی توازن برقرار ہے — کسی کرنسی میں کوئی فرق نہیں',
+  'o.lg.drift': 'عدم توازن ملا: {{drift}}',
+  'o.lg.checked': 'آخری جانچ {{when}}',
+  'o.lg.account': 'اکاؤنٹ',
+  'o.lg.asset': 'کرنسی',
+  'o.lg.debit': 'ڈیبٹ',
+  'o.lg.credit': 'کریڈٹ',
+  'o.lg.none': 'اس فلٹر سے کوئی اندراج نہیں ملتا۔',
+};

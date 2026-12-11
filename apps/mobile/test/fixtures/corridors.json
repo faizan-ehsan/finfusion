@@ -1,0 +1,128 @@
+{
+  "data": [
+    {
+      "id": "GB-PK",
+      "sendCountry": "GB",
+      "receiveCountry": "PK",
+      "sendAsset": "GBP",
+      "receiveAsset": "PKR",
+      "spreadBps": 75,
+      "delivery": [
+        {
+          "method": "wallet",
+          "estimatedMinutes": 5,
+          "available": true
+        },
+        {
+          "method": "bank",
+          "estimatedMinutes": 1440,
+          "available": true
+        },
+        {
+          "method": "cash_pickup",
+          "estimatedMinutes": 120,
+          "available": true
+        }
+      ],
+      "triggers": {
+        "REVIEW": "Recipient name containing this is held for compliance review",
+        "REJECT": "The corridor partner rejects it and the sender is refunded in full",
+        "DELAY": "The partner is unreachable; the transfer retries rather than failing"
+      }
+    },
+    {
+      "id": "US-PK",
+      "sendCountry": "US",
+      "receiveCountry": "PK",
+      "sendAsset": "USD",
+      "receiveAsset": "PKR",
+      "spreadBps": 80,
+      "delivery": [
+        {
+          "method": "wallet",
+          "estimatedMinutes": 5,
+          "available": true
+        },
+        {
+          "method": "bank",
+          "estimatedMinutes": 1440,
+          "available": true
+        },
+        {
+          "method": "cash_pickup",
+          "estimatedMinutes": 180,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "AE-PK",
+      "sendCountry": "AE",
+      "receiveCountry": "PK",
+      "sendAsset": "AED",
+      "receiveAsset": "PKR",
+      "spreadBps": 60,
+      "delivery": [
+        {
+          "method": "wallet",
+          "estimatedMinutes": 10,
+          "available": true
+        },
+        {
+          "method": "cash_pickup",
+          "estimatedMinutes": 90,
+          "available": true
+        },
+        {
+          "method": "bank",
+          "estimatedMinutes": 2880,
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "US-IN",
+      "sendCountry": "US",
+      "receiveCountry": "IN",
+      "sendAsset": "USD",
+      "receiveAsset": "INR",
+      "spreadBps": 55,
+      "delivery": [
+        {
+          "method": "wallet",
+          "estimatedMinutes": 5,
+          "available": true
+        },
+        {
+          "method": "bank",
+          "estimatedMinutes": 720,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "GB-NG",
+      "sendCountry": "GB",
+      "receiveCountry": "NG",
+      "sendAsset": "GBP",
+      "receiveAsset": "NGN",
+      "spreadBps": 120,
+      "delivery": [
+        {
+          "method": "bank",
+          "estimatedMinutes": 1440,
+          "available": true
+        },
+        {
+          "method": "cash_pickup",
+          "estimatedMinutes": 240,
+          "available": true
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

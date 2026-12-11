@@ -1,0 +1,140 @@
+{
+  "data": [
+    {
+      "id": "jazz",
+      "name": "Jazz",
+      "country": "PK",
+      "dialCode": "92",
+      "prefixes": [
+        "300",
+        "301",
+        "302",
+        "303",
+        "304",
+        "305",
+        "306",
+        "307",
+        "308",
+        "309"
+      ],
+      "minAmount": "1.00",
+      "maxAmount": "500.00",
+      "triggers": {
+        "7777": "The operator's platform is unreachable",
+        "9999": "The network does not recognise this number"
+      }
+    },
+    {
+      "id": "zong",
+      "name": "Zong",
+      "country": "PK",
+      "dialCode": "92",
+      "prefixes": [
+        "310",
+        "311",
+        "312",
+        "313",
+        "314",
+        "315",
+        "316",
+        "317",
+        "318",
+        "319"
+      ],
+      "minAmount": "1.00",
+      "maxAmount": "500.00"
+    },
+    {
+      "id": "telenor-pk",
+      "name": "Telenor",
+      "country": "PK",
+      "dialCode": "92",
+      "prefixes": [
+        "340",
+        "341",
+        "342",
+        "343",
+        "344",
+        "345",
+        "346",
+        "347",
+        "348",
+        "349"
+      ],
+      "minAmount": "1.00",
+      "maxAmount": "500.00"
+    },
+    {
+      "id": "ufone",
+      "name": "Ufone",
+      "country": "PK",
+      "dialCode": "92",
+      "prefixes": [
+        "330",
+        "331",
+        "332",
+        "333",
+        "334",
+        "335",
+        "336",
+        "337"
+      ],
+      "minAmount": "1.00",
+      "maxAmount": "500.00"
+    },
+    {
+      "id": "scom",
+      "name": "SCO Mobile",
+      "country": "PK",
+      "dialCode": "92",
+      "prefixes": [
+        "355"
+      ],
+      "minAmount": "1.00",
+      "maxAmount": "200.00"
+    },
+    {
+      "id": "etisalat-ae",
+      "name": "Etisalat",
+      "country": "AE",
+      "dialCode": "971",
+      "prefixes": [
+        "50",
+        "54",
+        "56"
+      ],
+      "minAmount": "5.00",
+      "maxAmount": "1000.00"
+    },
+    {
+      "id": "stc-sa",
+      "name": "STC",
+      "country": "SA",
+      "dialCode": "966",
+      "prefixes": [
+        "50",
+        "53",
+        "55"
+      ],
+      "minAmount": "5.00",
+      "maxAmount": "1000.00"
+    },
+    {
+      "id": "vodafone-uk",
+      "name": "Vodafone",
+      "country": "GB",
+      "dialCode": "44",
+      "prefixes": [
+        "77",
+        "78",
+        "79"
+      ],
+      "minAmount": "5.00",
+      "maxAmount": "1000.00"
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "data": [
+    {
+      "id": "9ff5ea98-34d0-4f69-9089-a3f6a05bcfc2",
+      "kind": "single",
+      "status": "expired",
+      "asset": "USD",
+      "total": "85.00",
+      "splitMethod": null,
+      "note": "Concert ticket I bought you",
+      "requesterUserId": "8048478e-a950-45ab-bf57-fb8d3eabc485",
+      "requesterName": "Sana Malik",
+      "expiresAt": "2026-08-27T18:05:25.357Z",
+      "createdAt": "2026-08-13T18:05:25.358Z",
+      "paidTotal": "0.00",
+      "items": [
+        {
+          "id": "9271b534-cb9c-4e00-b6bb-06e2144e5676",
+          "payeeUserId": "d9f93046-6a9b-4345-a6c7-567061ed5fb4",
+          "payeeName": "Ayesha Khan",
+          "amount": "85.00",
+          "status": "pending",
+          "paymentId": null,
+          "reminderCount": 0
+        }
+      ]
+    },
+    {
+      "id": "a9720984-42a5-4828-97cd-342e222fc0d6",
+      "kind": "single",
+      "status": "expired",
+      "asset": "USD",
+      "total": "60.00",
+      "splitMethod": null,
+      "note": "Your half of the gift",
+      "requesterUserId": "8048478e-a950-45ab-bf57-fb8d3eabc485",
+      "requesterName": "Sana Malik",
+      "expiresAt": "2026-08-10T22:38:20.801Z",
+      "createdAt": "2026-08-03T22:38:20.802Z",
+      "paidTotal": "0.00",
+      "items": [
+        {
+          "id": "6eb074a3-59b2-450a-83db-31cfcd9c1469",
+          "payeeUserId": "d9f93046-6a9b-4345-a6c7-567061ed5fb4",
+          "payeeName": "Ayesha Khan",
+          "amount": "60.00",
+          "status": "pending",
+          "paymentId": null,
+          "reminderCount": 0
+        }
+      ]
+    },
+    {
+      "id": "305bb3a1-8703-40f2-bcfd-083881a6ac78",
+      "kind": "single",
+      "status": "expired",
+      "asset": "USD",
+      "total": "60.00",
+      "splitMethod": null,
+      "note": "Your half of the gift",
+      "requesterUserId": "8048478e-a950-45ab-bf57-fb8d3eabc485",
+      "requesterName": "Sana Malik",
+      "expiresAt": "2026-08-10T22:33:35.395Z",
+      "createdAt": "2026-08-03T22:33:35.396Z",
+      "paidTotal": "0.00",
+      "items": [
+        {
+          "id": "9fba71d4-c36d-4581-a9e8-02b41034599b",
+          "payeeUserId": "d9f93046-6a9b-4345-a6c7-567061ed5fb4",
+          "payeeName": "Ayesha Khan",
+          "amount": "60.00",
+          "status": "pending",
+          "paymentId": null,
+          "reminderCount": 0
+        }
+      ]
+    },
+    {
+      "id": "7b324497-eeb1-4320-a57a-bf9f4b0992ae",
+      "kind": "single",
+      "status": "expired",
+      "asset": "USD",
+      "total": "60.00",
+      "splitMethod": null,
+      "note": "Your half of the gift",
+      "requesterUserId": "8048478e-a950-45ab-bf57-fb8d3eabc485",
+      "requesterName": "Sana Malik",
+      "expiresAt": "2026-08-10T22:32:00.487Z",
+      "createdAt": "2026-08-03T22:32:00.488Z",
+      "paidTotal": "0.00",
+      "items": [
+        {
+          "id": "f2e0f764-e54b-4097-9e75-1aea32d25ae0",
+          "payeeUserId": "d9f93046-6a9b-4345-a6c7-567061ed5fb4",
+          "payeeName": "Ayesha Khan",
+          "amount": "60.00",
+          "status": "pending",
+          "paymentId": null,
+          "reminderCount": 0
+        }
+      ]
+    },
+    {
+      "id": "875d89a8-7e09-4a05-afd9-01da44d050d9",
+      "kind": "single",
+      "status": "expired",
+      "asset": "USD",
+      "total": "60.00",
+      "splitMethod": null,
+      "note": "Your half of the gift",
+      "requesterUserId": "8048478e-a950-45ab-bf57-fb8d3eabc485",
+      "requesterName": "Sana Malik",
+      "expiresAt": "2026-08-10T22:30:13.925Z",
+      "createdAt": "2026-08-03T22:30:13.927Z",
+      "paidTotal": "0.00",
+      "items": [
+        {
+          "id": "a370aeb3-ac56-4d45-84cc-3d8228a6b8de",
+          "payeeUserId": "d9f93046-6a9b-4345-a6c7-567061ed5fb4",
+          "payeeName": "Ayesha Khan",
+          "amount": "60.00",
+          "status": "pending",
+          "paymentId": null,
+          "reminderCount": 0
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

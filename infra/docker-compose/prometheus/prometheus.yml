@@ -1,0 +1,45 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # OTel collector's Prometheus exporter (service metrics via OTLP)
+  - job_name: otel-collector
+    static_configs:
+      - targets: ['otel-collector:8889']
+
+  # Application services expose /metrics directly.
+  # host.docker.internal lets the container reach services running on the host.
+  #
+  # EVERY service with a /metrics route belongs in this list. That sounds
+  # obvious; it was not done. payments (3007) was missing for the whole of M04,
+  # so the fourteen M04 panels on the payments dashboard — bills, payout
+  # throughput, remittance latency, savings accrual — charted series Prometheus
+  # was never told to collect. The panels rendered. They were empty, and an empty
+  # panel looks exactly like a quiet system.
+  #
+  # M04 §9 was closed by adding the panels. The panels were the visible half of
+  # the job; this file is the half nobody looks at. Adding card-issuing (3008)
+  # for M05 is what surfaced it.
+  - job_name: finfusion-services
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - 'host.docker.internal:3002' # auth
+          - 'host.docker.internal:3003' # identity-kyc
+          - 'host.docker.internal:3004' # user-profile
+          - 'host.docker.internal:3005' # notification
+          - 'host.docker.internal:3006' # money (ledger + FX business metrics)
+          - 'host.docker.internal:3007' # payments (M03 sends + M04 bills/payouts/remittance/savings)
+          - 'host.docker.internal:3008' # card-issuing (M05 authorizations, 3DS, capture latency)
+          - 'host.docker.internal:3009' # merchant (M06 TPV, webhook success, settlement backlog, dispute aging)
+          - 'host.docker.internal:3010' # engagement (M07 agent float health, cashback spend, loan default rate)
+        labels:
+          env: local
+
+rule_files:
+  - /etc/prometheus/alerts.yml

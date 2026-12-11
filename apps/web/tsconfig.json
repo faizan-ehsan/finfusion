@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "ES2022"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "//": "Tests are excluded because `vitest` is not resolvable from this package — pnpm links binaries and types per package, and there is no network to add it here. `tsc --noEmit` therefore cannot see the import and fails the build for files that are not part of the app. The tests still run (scripts/run-web-tests.mjs) and vitest type-checks them itself at runtime; they simply are not covered by this project's typecheck. Remove this exclude the moment `pnpm --filter @finfusion/web add -D vitest` is possible.",
+  "exclude": ["node_modules", "src/**/__tests__/**"]
+}

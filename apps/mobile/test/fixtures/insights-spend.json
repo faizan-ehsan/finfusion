@@ -1,0 +1,87 @@
+{
+  "from": "2026-09-01T00:00:00.000Z",
+  "to": "2026-09-04T17:55:54.091Z",
+  "currency": "USD",
+  "total": "4153.98",
+  "categories": [
+    {
+      "slug": "electricity",
+      "label": "Electricity",
+      "labelUr": "بجلی",
+      "parent": "bills",
+      "total": "3897.12",
+      "share": 93.8,
+      "count": 1
+    },
+    {
+      "slug": "telecom",
+      "label": "Phone & mobile",
+      "labelUr": "فون اور موبائل",
+      "parent": "bills",
+      "total": "2.86",
+      "share": 0.1,
+      "count": 4
+    },
+    {
+      "slug": "education",
+      "label": "Education",
+      "labelUr": "تعلیم",
+      "parent": null,
+      "total": "21.00",
+      "share": 0.5,
+      "count": 7
+    },
+    {
+      "slug": "family",
+      "label": "Family support",
+      "labelUr": "خاندانی معاونت",
+      "parent": null,
+      "total": "150.00",
+      "share": 3.6,
+      "count": 1
+    },
+    {
+      "slug": "people",
+      "label": "People",
+      "labelUr": "لوگ",
+      "parent": null,
+      "total": "83.00",
+      "share": 2,
+      "count": 29
+    }
+  ],
+  "excluded": [
+    {
+      "slug": "savings",
+      "label": "Savings",
+      "total": "77.31"
+    }
+  ],
+  "merchants": [
+    {
+      "name": "Metro Power",
+      "total": "3897.12",
+      "count": 1
+    },
+    {
+      "name": "Fatima Noor",
+      "total": "150.00",
+      "count": 1
+    },
+    {
+      "name": "Bilal Ahmed",
+      "total": "56.00",
+      "count": 24
+    },
+    {
+      "name": "Sana Malik",
+      "total": "48.00",
+      "count": 12
+    },
+    {
+      "name": "+923001234567",
+      "total": "2.86",
+      "count": 4
+    }
+  ]
+}

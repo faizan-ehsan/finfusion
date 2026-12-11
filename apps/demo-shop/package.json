@@ -1,0 +1,14 @@
+{
+  "name": "@finfusion/demo-shop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A deliberately tiny shop on its own origin that integrates FinFusion the way a merchant would: the JS SDK in the page, the server API and webhooks on its server (ADR-016).",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "setup": "node ../../scripts/demo-shop-setup.mjs"
+  },
+  "dependencies": {
+    "@finfusion/sdk-js": "workspace:*"
+  }
+}

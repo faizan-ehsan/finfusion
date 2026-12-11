@@ -1,0 +1,16 @@
+{
+  "id": "fa398b7d-642d-4f2d-9de2-fdbd127b88e4",
+  "status": "settled",
+  "asset": "USD",
+  "amount": "1.00",
+  "fee": "0.00",
+  "note": "fixture",
+  "entryId": "77c23550-c75e-414c-ba49-fe1936d04ffe",
+  "recipient": {
+    "userId": "e459205e-d1f2-4bc3-9c5f-62c712bbcdf7",
+    "displayName": "Bilal Ahmed",
+    "tag": "bilal"
+  },
+  "createdAt": "2026-09-04T17:57:09.444Z",
+  "replayed": false
+}

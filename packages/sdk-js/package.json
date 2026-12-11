@@ -1,0 +1,39 @@
+{
+  "name": "@finfusion/sdk-js",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FinFusion JS SDK: the checkout widget and pay buttons for the browser; request signing, the server API client and webhook verification for the merchant's server.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol.d.ts",
+      "default": "./dist/protocol.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./bundle": "./dist/finfusion.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node esbuild.config.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "esbuild": "0.21.5",
+    "typescript": "^5.6.2",
+    "vitest": "2.1.9"
+  }
+}

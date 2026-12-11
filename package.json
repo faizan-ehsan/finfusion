@@ -1,0 +1,55 @@
+{
+  "name": "finfusion",
+  "version": "0.0.0",
+  "private": true,
+  "description": "FinFusion — unified digital bank + payments + crypto exchange + Web3 + AI super-app (sandbox mode).",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "seed": "node scripts/seed.js",
+    "verify:contracts": "node scripts/verify-client-contracts.mjs",
+    "verify:web": "node scripts/verify-web-screens.mjs",
+    "verify:mobile": "node scripts/verify-mobile-screens.mjs",
+    "gen:models": "node scripts/gen-dart-models.mjs",
+    "capture:fixtures": "node scripts/capture-api-fixtures.mjs",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\"",
+    "prepare": "node scripts/husky-install.mjs",
+    "verify:acceptance": "node scripts/verify-phase4-acceptance.mjs",
+    "verify:acceptance:p6": "node scripts/verify-phase6-acceptance.mjs",
+    "verify:docs": "node scripts/verify-docs.mjs"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.5.0",
+    "@commitlint/config-conventional": "^19.5.0",
+    "@eslint/js": "^10.0.1",
+    "@seriousme/openapi-schema-validator": "^2.11.0",
+    "@vitest/coverage-v8": "2.1.9",
+    "eslint": "^10.9.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "husky": "^9.1.6",
+    "lint-staged": "^15.2.10",
+    "prettier": "^3.3.3",
+    "turbo": "^2.1.3",
+    "typescript": "^5.6.2",
+    "typescript-eslint": "^8.69.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "prettier --write"
+    ],
+    "*.{json,md,yaml,yml}": [
+      "prettier --write"
+    ]
+  }
+}

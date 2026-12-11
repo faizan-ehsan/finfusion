@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens (light + dark) — generated from packages/ui/tokens.json.
+   Inlined here so the web app is self-contained; regenerate with
+   `pnpm --filter @finfusion/ui gen:css` and sync if tokens change. */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f7f9fc;
+  --color-surface2: #eef2f9;
+  --color-border: #e3e8f0;
+  --color-text: #0a0e1a;
+  --color-text-muted: #5a6478;
+  --color-primary: #4f46e5;
+  --color-primary-fg: #ffffff;
+  --color-accent: #f59e0b;
+  --color-accent-fg: #1a1206;
+  --color-violet: #7c3aed;
+  --color-success: #0e9f6e;
+  --color-danger: #e02424;
+  --color-warning: #c2740a;
+  --color-info: #0e7490;
+  --color-demo: #7c3aed;
+
+  --gradient-brand: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  --gradient-gold: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  --gradient-hero: radial-gradient(1200px 600px at 100% -10%, rgba(124, 58, 237, 0.16), transparent),
+    radial-gradient(900px 500px at -10% 20%, rgba(99, 102, 241, 0.14), transparent);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --elevation-e1: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --elevation-e2: 0 6px 20px rgba(16, 24, 40, 0.1);
+  --elevation-e3: 0 20px 48px rgba(16, 24, 40, 0.16);
+  --elevation-glow: 0 8px 28px rgba(79, 70, 229, 0.28);
+
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --font-inter and --font-jakarta come from next/font, set on <html> in
+     layout.tsx — the same element as :root, so these resolve. */
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-display: var(--font-jakarta), 'Plus Jakarta Sans', var(--font-inter), system-ui, sans-serif;
+  /* Urdu: Latin and digits stay in Inter (it has no Arabic script), Urdu text
+     uses a Naskh UI face — Nastaliq's tall ascenders clip in dense UI rows. */
+  --font-urdu: var(--font-inter), 'Segoe UI', 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Geeza Pro', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark {
+  --color-bg: #080b14;
+  --color-surface: #111726;
+  --color-surface2: #1a2234;
+  --color-border: #263047;
+  --color-text: #eaf0fb;
+  --color-text-muted: #97a3ba;
+  --color-primary: #6366f1;
+  --color-primary-fg: #ffffff;
+  --color-accent: #fbbf24;
+  --color-accent-fg: #1a1206;
+  --color-violet: #a78bfa;
+  --color-success: #34d399;
+  --color-danger: #f87171;
+  --color-warning: #fbbf24;
+  --color-info: #22d3ee;
+  --color-demo: #a78bfa;
+  --elevation-e1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --elevation-e2: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --elevation-e3: 0 24px 56px rgba(0, 0, 0, 0.65);
+  --elevation-glow: 0 8px 30px rgba(99, 102, 241, 0.4);
+  --gradient-hero: radial-gradient(1200px 600px at 100% -10%, rgba(124, 58, 237, 0.22), transparent),
+    radial-gradient(900px 500px at -10% 20%, rgba(99, 102, 241, 0.2), transparent);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang='ur'] body {
+  font-family: var(--font-urdu);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Premium utilities ------------------------------------------------------- */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+.text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-gradient-brand {
+  background-image: var(--gradient-brand);
+}
+.bg-gradient-gold {
+  background-image: var(--gradient-gold);
+}
+.bg-hero {
+  background-image: var(--gradient-hero);
+}
+.glass {
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+.shadow-glow {
+  box-shadow: var(--elevation-glow);
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface2, #eef2f9);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Focus ring (accessibility) — for buttons/links/etc. Form fields provide their
+   own focus treatment (border + soft ring), so we suppress the extra outline on
+   them to avoid an ugly double ring. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none;
+}

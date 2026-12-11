@@ -1,0 +1,405 @@
+{
+  "title": "FinFusion — Agents and engagement (M07)",
+  "uid": "finfusion-engagement",
+  "tags": [
+    "finfusion",
+    "engagement",
+    "m07"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "description": "M07 §9 names three signals — agent float health, cashback spend, loan default rate — and the top row is exactly those (float health as two numbers: the total, and the agents too low to serve). Below them: agent operations and their latency against the 300 ms budget, what did not move money, rewards and points, loans, and the outbox.\n\nNo panel is per agent or per customer: those are unbounded label sets, and the agent portal already shows each agent their own numbers.\n\nPrometheus scrapes the engagement service on 3010 — added to prometheus.yml in the same change as this file.",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Agent float (total)",
+      "description": "M07 §9 'agent float health': the e-money approved agents hold to serve cash-ins, in rupees.",
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "finfusion_engagement_agent_float_total_rupees",
+          "legendFormat": "__auto",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyPKR",
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Agents with low float",
+      "description": "Approved agents under Rs 5,000 of float — they cannot serve a cash-in of any size. The number to act on.",
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "finfusion_engagement_agents_low_float",
+          "legendFormat": "__auto",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Cashback paid (24 h)",
+      "description": "M07 §9 'cashback spend': rupees paid as cashback in the last day, against the campaigns' budgets.",
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(increase(finfusion_engagement_rewards_paid_rupees_total{kind=\"cashback\"}[24h]))",
+          "legendFormat": "__auto",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyPKR",
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Loan default rate",
+      "description": "M07 §9 'loan default rate': loans defaulted over loans disbursed, all time on this instance. A sandbox day is a minute (ADR-018 §5), so this moves fast in a demo.",
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(finfusion_engagement_loans_total{event=\"defaulted\"}) / clamp_min(sum(finfusion_engagement_loans_total{event=\"disbursed\"}), 1)",
+          "legendFormat": "__auto",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Agent operations by kind",
+      "description": "Posted per minute, by kind — float top-ups, distributions and recalls, cash-in, cash-out, settlement.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 6
+      },
+      "targets": [
+        {
+          "expr": "sum by (kind) (rate(finfusion_engagement_agent_operations_total{outcome=\"posted\"}[5m])) * 60",
+          "legendFormat": "{{kind}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Cash confirmation latency (p95)",
+      "description": "From the code check to posted. M07's budget is 300 ms; the k6 script k6/agent-cash-in.js measures it under load.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 6
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, kind) (rate(finfusion_engagement_cash_confirm_seconds_bucket[5m])))",
+          "legendFormat": "{{kind}} p95",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Refused, expired and locked operations",
+      "description": "Operations that did not move money: a limit or KYC refusal, a code that expired, a code locked after too many tries.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 14
+      },
+      "targets": [
+        {
+          "expr": "sum by (kind, outcome) (rate(finfusion_engagement_agent_operations_total{outcome!=\"posted\"}[5m])) * 60",
+          "legendFormat": "{{kind}} {{outcome}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Agents by status",
+      "description": "Applications and agents by status — the review queue is the 'pending' line.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 14
+      },
+      "targets": [
+        {
+          "expr": "finfusion_engagement_agents",
+          "legendFormat": "{{status}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Rewards paid by kind",
+      "description": "Rupees per hour, by kind: cashback, referral, promo, mission and points redeemed.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 22
+      },
+      "targets": [
+        {
+          "expr": "sum by (kind) (rate(finfusion_engagement_rewards_paid_rupees_total[1h])) * 3600",
+          "legendFormat": "{{kind}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyPKR"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Loyalty points",
+      "description": "Points earned and redeemed per hour.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 22
+      },
+      "targets": [
+        {
+          "expr": "rate(finfusion_engagement_points_earned_total[1h]) * 3600",
+          "legendFormat": "earned",
+          "refId": "A"
+        },
+        {
+          "expr": "rate(finfusion_engagement_points_redeemed_total[1h]) * 3600",
+          "legendFormat": "redeemed",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Open loans by state",
+      "description": "Active, overdue and defaulted loans.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 30
+      },
+      "targets": [
+        {
+          "expr": "finfusion_engagement_loans_open",
+          "legendFormat": "{{state}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Loan events",
+      "description": "Disbursed, repaid, defaulted and recovered, per hour.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 30
+      },
+      "targets": [
+        {
+          "expr": "sum by (event) (rate(finfusion_engagement_loans_total[1h])) * 3600",
+          "legendFormat": "{{event}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Outbox",
+      "description": "Events waiting to be delivered to the notification service, and any that gave up.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 38
+      },
+      "targets": [
+        {
+          "expr": "finfusion_engagement_outbox_pending",
+          "legendFormat": "pending",
+          "refId": "A"
+        },
+        {
+          "expr": "finfusion_engagement_outbox_dead_lettered",
+          "legendFormat": "dead-lettered",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Outbox deliveries and failures",
+      "description": "Delivery attempts that failed, per minute, by topic.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 38
+      },
+      "targets": [
+        {
+          "expr": "sum by (topic) (rate(finfusion_engagement_outbox_delivered_total[5m])) * 60",
+          "legendFormat": "delivered {{topic}}",
+          "refId": "A"
+        },
+        {
+          "expr": "sum by (topic) (rate(finfusion_engagement_outbox_delivery_failures_total[5m])) * 60",
+          "legendFormat": "failed {{topic}}",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Statements made (monthly run and on request)",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 46
+      },
+      "targets": [
+        {
+          "expr": "sum by (kind, source) (increase(finfusion_engagement_statements_total[1h]))",
+          "legendFormat": "{{kind}} · {{source}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      }
+    }
+  ]
+}

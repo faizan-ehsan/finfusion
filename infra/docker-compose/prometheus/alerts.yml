@@ -1,0 +1,33 @@
+# FinFusion alert rules. The ledger imbalance alarm is the critical one (M02 §9).
+groups:
+  - name: finfusion-ledger
+    rules:
+      - alert: LedgerImbalance
+        # The global double-entry invariant broke: some asset's DR/CR sum != 0.
+        # This means value was created or destroyed. Page immediately.
+        expr: finfusion_ledger_imbalance_assets > 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'LEDGER IMBALANCE — {{ $value }} asset(s) do not sum to zero'
+          description: >-
+            The money-core invariant job found a non-zero global balance.
+            Freeze money movement and inspect GET /api/v1/health/ledger.
+
+      - alert: InvariantJobNotRunning
+        # The alarm is only meaningful if the job actually runs.
+        expr: increase(finfusion_ledger_invariant_runs_total[10m]) == 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Ledger invariant job has not run in 10 minutes'
+
+      - alert: LedgerPostingStalled
+        expr: increase(finfusion_ledger_entries_total[30m]) == 0
+        for: 30m
+        labels:
+          severity: info
+        annotations:
+          summary: 'No journal entries posted in 30 minutes'

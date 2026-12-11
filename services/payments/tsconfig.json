@@ -1,0 +1,22 @@
+{
+  // The whole of `src`, specs included.
+  //
+  // Every tool that walks the repo discovers this file — eslint's project
+  // service, editors, `tsc` with no `-p`. So it describes all the source, and
+  // `tsconfig.build.json` is the narrower one that keeps specs out of `dist/`.
+  //
+  // The roles were reversed until P4.10's clear-down. Excluding specs here
+  // meant nothing typechecked them (fixed in P4.8 with a third config) and,
+  // separately, that eslint could not parse a single spec file — forty parse
+  // errors on the first lint run the repo ever had. One config that is complete
+  // and one that is narrow is simpler than three, and puts the completeness
+  // where the tools look.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

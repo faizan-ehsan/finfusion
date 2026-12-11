@@ -1,0 +1,21 @@
+{
+  "name": "@finfusion/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "FinFusion design tokens: tokens.json, a typed accessor, and the CSS variables generated from them.",
+  "type": "module",
+  "exports": {
+    "./tokens.json": "./tokens.json",
+    "./tokens": "./src/tokens.ts",
+    ".": "./src/tokens.ts"
+  },
+  "scripts": {
+    "gen:css": "node scripts/tokens-to-css.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"no tests yet\" && exit 0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2"
+  }
+}

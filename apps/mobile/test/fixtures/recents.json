@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "userId": "e459205e-d1f2-4bc3-9c5f-62c712bbcdf7",
+      "displayName": "Bilal Ahmed",
+      "tag": "bilal",
+      "lastAt": "2026-09-03T05:50:28.850Z",
+      "count": 86,
+      "direction": "both",
+      "favorite": false
+    },
+    {
+      "userId": "8048478e-a950-45ab-bf57-fb8d3eabc485",
+      "displayName": "Sana Malik",
+      "tag": "sana",
+      "lastAt": "2026-09-03T05:50:19.644Z",
+      "count": 36,
+      "direction": "both",
+      "favorite": false
+    },
+    {
+      "userId": "4c156f07-bbfb-45c1-9333-d19210965ce3",
+      "displayName": "Usman Raza",
+      "tag": "usman",
+      "lastAt": "2026-08-13T18:04:24.948Z",
+      "count": 11,
+      "direction": "both",
+      "favorite": false
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "data": [
+    {
+      "id": "370ae8b4-6a97-47e1-83d7-30de36824130",
+      "status": "completed",
+      "name": null,
+      "summary": "Once",
+      "rule": {
+        "freq": "once",
+        "interval": 1,
+        "hour": 12,
+        "minute": 13,
+        "timezone": "America/Los_Angeles"
+      },
+      "asset": "USD",
+      "amount": "20.00",
+      "recipient": {
+        "handle": "@bilal",
+        "displayName": "Bilal Ahmed"
+      },
+      "startAt": "2026-08-13T19:13:00.000Z",
+      "endAt": null,
+      "maxOccurrences": null,
+      "occurrences": 1,
+      "nextRunAt": "2036-09-03T17:04:29.623Z",
+      "nextRunLocal": "2036-09-03T10:04",
+      "timezone": "America/Los_Angeles",
+      "lastRunAt": "2026-08-13T19:13:39.997Z",
+      "note": null,
+      "createdAt": "2026-08-13T19:12:26.781Z"
+    },
+    {
+      "id": "ba245d25-99cc-4004-b9fc-a45124ce7d08",
+      "status": "active",
+      "name": null,
+      "summary": "Monthly on the 1st at 09:00",
+      "rule": {
+        "freq": "monthly",
+        "interval": 1,
+        "hour": 9,
+        "minute": 0,
+        "timezone": "America/Los_Angeles",
+        "dayOfMonth": 1
+      },
+      "asset": "USD",
+      "amount": "10.00",
+      "recipient": {
+        "handle": "@bilal",
+        "displayName": "Bilal Ahmed"
+      },
+      "startAt": "2026-08-13T18:54:47.534Z",
+      "endAt": null,
+      "maxOccurrences": null,
+      "occurrences": 0,
+      "nextRunAt": "2036-09-03T17:04:29.623Z",
+      "nextRunLocal": "2036-09-03T10:04",
+      "timezone": "America/Los_Angeles",
+      "lastRunAt": null,
+      "note": null,
+      "createdAt": "2026-08-13T18:54:47.537Z"
+    },
+    {
+      "id": "054278cb-16be-441e-8ee8-6e2c33ac741c",
+      "status": "active",
+      "name": "Rent",
+      "summary": "Monthly on the 1st at 09:00",
+      "rule": {
+        "freq": "monthly",
+        "interval": 1,
+        "hour": 9,
+        "minute": 0,
+        "timezone": "Asia/Karachi",
+        "dayOfMonth": 1
+      },
+      "asset": "USD",
+      "amount": "250.00",
+      "recipient": {
+        "handle": "@usman",
+        "displayName": "Usman Raza"
+      },
+      "startAt": "2026-08-03T22:38:21.133Z",
+      "endAt": null,
+      "maxOccurrences": null,
+      "occurrences": 0,
+      "nextRunAt": "2036-09-03T17:04:29.623Z",
+      "nextRunLocal": "2036-09-03T22:04",
+      "timezone": "Asia/Karachi",
+      "lastRunAt": null,
+      "note": null,
+      "createdAt": "2026-08-03T22:38:21.136Z"
+    },
+    {
+      "id": "63b214ae-86fe-4363-b9f5-bd239619a4c4",
+      "status": "active",
+      "name": "Rent",
+      "summary": "Monthly on the 1st at 09:00",
+      "rule": {
+        "freq": "monthly",
+        "interval": 1,
+        "hour": 9,
+        "minute": 0,
+        "timezone": "Asia/Karachi",
+        "dayOfMonth": 1
+      },
+      "asset": "USD",
+      "amount": "250.00",
+      "recipient": {
+        "handle": "@usman",
+        "displayName": "Usman Raza"
+      },
+      "startAt": "2026-08-03T22:33:35.981Z",
+      "endAt": null,
+      "maxOccurrences": null,
+      "occurrences": 0,
+      "nextRunAt": "2036-09-03T17:04:29.623Z",
+      "nextRunLocal": "2036-09-03T22:04",
+      "timezone": "Asia/Karachi",
+      "lastRunAt": null,
+      "note": null,
+      "createdAt": "2026-08-03T22:33:35.988Z"
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

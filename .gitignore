@@ -1,0 +1,107 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Rust
+target/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+
+# Env & secrets — NEVER commit real secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+!.env.example
+
+# Coverage & test
+coverage/
+cov-*/
+.turbo/
+playwright-report/
+test-results/
+
+# Output of scripts/verify-statement.mjs, which rewrites it on every live run.
+# Tracking a file that a verification script overwrites means the working tree
+# is dirty after every `verify-all` — see the note below.
+statement-sample.pdf
+
+# Scratch file for scripts/commit.ps1.
+#
+# It was tracked, which meant every commit carried the *previous* message as a
+# file and then the script deleted it — so `git status` was never clean between
+# commits. That matters more than it sounds: P4.6 went uncommitted for a whole
+# chunk, and a working tree that always shows one modification is a tree nobody
+# reads carefully.
+commit-msg.txt
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Docker volumes (local data)
+infra/docker-compose/volumes/
+
+# Internal audit notes at the repository root only. A bare `audit/` also matched
+# services/*/src/audit/, which is source code.
+/audit/
+
+# Sample receipt rendered by scripts/sample-receipt.mjs - an artefact, not source.
+sample-receipt.pdf
+receipt-preview.png
+apps/web/dev.log
+k6/run.txt
+k6/last-run.json
+k6/.agent-bench.json
+apps/web/wt.log
+apps/web/nb.log
+
+# Written by scripts/restart-all.ps1: where the stack actually landed on THIS
+# machine after working around Windows reserved ports. Machine-specific.
+.ports.json
+
+# The SDK bundle, copied in from packages/sdk-js/dist by scripts/copy-sdk.mjs
+# on every web build — a build output, not source.
+apps/web/public/sdk/
+
+# The demo shop's sandbox credentials (an API key secret and a webhook signing
+# secret), written by scripts/demo-shop-setup.mjs. Test-mode, but still secrets.
+apps/demo-shop/config.local.json
+
+# Playwright
+apps/web/e2e-report/
+apps/web/.auth/
+apps/web/e2e/.auth/
+
+# Transcripts written by scripts/verify-*-acceptance.mjs and verify-cards.mjs
+docs/demos/

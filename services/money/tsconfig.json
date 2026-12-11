@@ -1,0 +1,13 @@
+﻿{
+  // The whole of `src`, specs included — see the payments service's copy of
+  // this file for why the complete config is the discoverable one and the
+  // build gets the narrow `tsconfig.build.json`.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

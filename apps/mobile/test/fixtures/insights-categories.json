@@ -1,0 +1,176 @@
+{
+  "data": [
+    {
+      "slug": "bills",
+      "label": "Bills & utilities",
+      "labelUr": "بل اور یوٹیلیٹیز",
+      "parent": null,
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "electricity",
+      "label": "Electricity",
+      "labelUr": "بجلی",
+      "parent": "bills",
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "gas",
+      "label": "Gas",
+      "labelUr": "گیس",
+      "parent": "bills",
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "water",
+      "label": "Water",
+      "labelUr": "پانی",
+      "parent": "bills",
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "telecom",
+      "label": "Phone & mobile",
+      "labelUr": "فون اور موبائل",
+      "parent": "bills",
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "internet",
+      "label": "Internet",
+      "labelUr": "انٹرنیٹ",
+      "parent": "bills",
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "tv",
+      "label": "TV & streaming",
+      "labelUr": "ٹی وی",
+      "parent": "bills",
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "education",
+      "label": "Education",
+      "labelUr": "تعلیم",
+      "parent": null,
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "government",
+      "label": "Government & tax",
+      "labelUr": "سرکاری اور ٹیکس",
+      "parent": null,
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "insurance",
+      "label": "Insurance",
+      "labelUr": "انشورنس",
+      "parent": null,
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "charity",
+      "label": "Charity",
+      "labelUr": "خیرات",
+      "parent": null,
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "gifts",
+      "label": "Gifts & vouchers",
+      "labelUr": "تحائف",
+      "parent": null,
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "family",
+      "label": "Family support",
+      "labelUr": "خاندانی معاونت",
+      "parent": null,
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "people",
+      "label": "People",
+      "labelUr": "لوگ",
+      "parent": null,
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "shopping",
+      "label": "Shopping",
+      "labelUr": "خریداری",
+      "parent": null,
+      "isSpending": true,
+      "isIncome": false
+    },
+    {
+      "slug": "savings",
+      "label": "Savings",
+      "labelUr": "بچت",
+      "parent": null,
+      "isSpending": false,
+      "isIncome": false
+    },
+    {
+      "slug": "transfer",
+      "label": "Transfers",
+      "labelUr": "منتقلی",
+      "parent": null,
+      "isSpending": false,
+      "isIncome": false
+    },
+    {
+      "slug": "received",
+      "label": "Money received",
+      "labelUr": "موصول رقم",
+      "parent": null,
+      "isSpending": false,
+      "isIncome": true
+    },
+    {
+      "slug": "refund",
+      "label": "Refunds",
+      "labelUr": "واپسی",
+      "parent": null,
+      "isSpending": false,
+      "isIncome": true
+    },
+    {
+      "slug": "profit",
+      "label": "Savings profit",
+      "labelUr": "بچت منافع",
+      "parent": null,
+      "isSpending": false,
+      "isIncome": true
+    },
+    {
+      "slug": "uncategorised",
+      "label": "Uncategorised",
+      "labelUr": "غیر متعین",
+      "parent": null,
+      "isSpending": true,
+      "isIncome": false
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

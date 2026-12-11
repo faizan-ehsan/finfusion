@@ -1,0 +1,315 @@
+{
+  "title": "FinFusion \u2014 Platform & identity (M00 + M01)",
+  "uid": "finfusion-identity",
+  "tags": [
+    "finfusion",
+    "m00",
+    "m01"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "description": "RED per identity service (auth, identity-kyc, user-profile, notification) from the platform template's http_requests_total / http_request_duration_seconds, plus the sign-in, lockout, step-up and KYC-decision signals M01 names. Added in the Phase 0\u20137 audit: these four services were scraped but had no dashboard.",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Sign-ins per second",
+      "description": "M01 \u00a71. Successful `POST /auth/login` (and the second step). Zero in business hours means sign-in is broken.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total{route=~\".*auth/login.*\",status=~\"2..\"}[5m]))",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Failed sign-in ratio",
+      "description": "401s over all login attempts. A spike is credential stuffing or a broken password check; lockout (429) shows separately below.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total{route=~\".*auth/login.*\",status=\"401\"}[5m])) / clamp_min(sum(rate(http_requests_total{route=~\".*auth/login.*\"}[5m])), 1e-9)",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.2
+              },
+              {
+                "color": "red",
+                "value": 0.5
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "KYC decisions per hour",
+      "description": "Admin approve / reject / request-info (`@Audited('kyc.case.decided')`). The review queue drains at this rate.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(increase(http_requests_total{route=~\".*kyc/cases/:id/decision.*\",status=~\"2..\"}[1h]))",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "5xx ratio \u2014 identity services",
+      "description": "Server errors over all requests to auth, identity-kyc, user-profile and notification.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total{instance=~\"host.docker.internal:300[2-5]\",status=~\"5..\"}[5m])) / clamp_min(sum(rate(http_requests_total{instance=~\"host.docker.internal:300[2-5]\"}[5m])), 1e-9)",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.01
+              },
+              {
+                "color": "red",
+                "value": 0.05
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Request rate by service",
+      "description": "RED \u2014 rate. One line per identity service.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      },
+      "targets": [
+        {
+          "expr": "sum by (instance) (rate(http_requests_total{instance=~\"host.docker.internal:300[2-5]\"}[5m]))",
+          "legendFormat": "{{instance}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "p95 latency by service",
+      "description": "RED \u2014 duration. Doc 16: p95 under 300 ms for the sign-in path.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 5
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, instance) (rate(http_request_duration_seconds_bucket{instance=~\"host.docker.internal:300[2-5]\"}[5m])))",
+          "legendFormat": "{{instance}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Errors by status class",
+      "description": "RED \u2014 errors. 4xx is the user's request; 5xx is ours.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 13
+      },
+      "targets": [
+        {
+          "expr": "sum by (instance) (rate(http_requests_total{instance=~\"host.docker.internal:300[2-5]\",status=~\"5..\"}[5m]))",
+          "legendFormat": "5xx {{instance}}",
+          "refId": "A"
+        },
+        {
+          "expr": "sum by (instance) (rate(http_requests_total{instance=~\"host.docker.internal:300[2-5]\",status=~\"4..\"}[5m]))",
+          "legendFormat": "4xx {{instance}}",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Rate-limited and step-up challenges",
+      "description": "429 = the throttler or login lockout fired (M01 \u00a71 brute-force defence). 403 `step_up_required` on sensitive routes is the second factor asking.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 13
+      },
+      "targets": [
+        {
+          "expr": "sum by (instance) (rate(http_requests_total{status=\"429\"}[5m]))",
+          "legendFormat": "429 {{instance}}",
+          "refId": "A"
+        },
+        {
+          "expr": "sum by (instance) (rate(http_requests_total{status=\"403\"}[5m]))",
+          "legendFormat": "403 {{instance}}",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Process memory (RSS)",
+      "description": "Node defaults from the platform template. A climbing line with flat traffic is a leak.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 21
+      },
+      "targets": [
+        {
+          "expr": "process_resident_memory_bytes{instance=~\"host.docker.internal:300[2-5]\"}",
+          "legendFormat": "{{instance}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Event-loop lag",
+      "description": "A blocked loop delays every request on the instance \u2014 argon2 hashing on the request thread would show here first.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 21
+      },
+      "targets": [
+        {
+          "expr": "nodejs_eventloop_lag_seconds{instance=~\"host.docker.internal:300[2-5]\"}",
+          "legendFormat": "{{instance}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      }
+    }
+  ]
+}

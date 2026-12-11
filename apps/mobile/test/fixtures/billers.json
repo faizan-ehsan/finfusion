@@ -1,0 +1,118 @@
+{
+  "data": [
+    {
+      "id": "metro-power",
+      "name": "Metro Power",
+      "category": "electricity",
+      "referenceHint": "14-digit consumer number",
+      "referenceLength": 14,
+      "chargesSurcharge": true,
+      "triggers": {
+        "7777": "Biller is unreachable",
+        "8888": "Bill is past due and carries a surcharge",
+        "9999": "No such consumer number",
+        "0000": "Biller reports the bill is already paid"
+      }
+    },
+    {
+      "id": "northern-electric",
+      "name": "Northern Electric",
+      "category": "electricity",
+      "referenceHint": "13-digit reference",
+      "referenceLength": 13,
+      "chargesSurcharge": true
+    },
+    {
+      "id": "city-gas",
+      "name": "City Gas",
+      "category": "gas",
+      "referenceHint": "11-digit consumer number",
+      "referenceLength": 11,
+      "chargesSurcharge": true
+    },
+    {
+      "id": "metro-water",
+      "name": "Metro Water Board",
+      "category": "water",
+      "referenceHint": "10-digit account number",
+      "referenceLength": 10,
+      "chargesSurcharge": false
+    },
+    {
+      "id": "zamzam-mobile",
+      "name": "ZamZam Mobile",
+      "category": "telecom",
+      "referenceHint": "Mobile number without leading zero",
+      "referenceLength": 10,
+      "chargesSurcharge": false
+    },
+    {
+      "id": "orbit-telecom",
+      "name": "Orbit Telecom",
+      "category": "telecom",
+      "referenceHint": "11-digit account number",
+      "referenceLength": 11,
+      "chargesSurcharge": false
+    },
+    {
+      "id": "fibrelink",
+      "name": "FibreLink Broadband",
+      "category": "internet",
+      "referenceHint": "9-digit customer id",
+      "referenceLength": 9,
+      "chargesSurcharge": true
+    },
+    {
+      "id": "skyview-tv",
+      "name": "SkyView TV",
+      "category": "tv",
+      "referenceHint": "10-digit smartcard number",
+      "referenceLength": 10,
+      "chargesSurcharge": false
+    },
+    {
+      "id": "crescent-university",
+      "name": "Crescent University",
+      "category": "education",
+      "referenceHint": "Student roll number",
+      "referenceLength": 8,
+      "chargesSurcharge": true
+    },
+    {
+      "id": "city-schools",
+      "name": "City Schools Network",
+      "category": "education",
+      "referenceHint": "10-digit challan number",
+      "referenceLength": 10,
+      "chargesSurcharge": true
+    },
+    {
+      "id": "excise-authority",
+      "name": "Excise & Taxation",
+      "category": "government",
+      "referenceHint": "Vehicle registration or PSID",
+      "referenceLength": 12,
+      "chargesSurcharge": true
+    },
+    {
+      "id": "passport-office",
+      "name": "Passport Office",
+      "category": "government",
+      "referenceHint": "16-digit PSID",
+      "referenceLength": 16,
+      "chargesSurcharge": false
+    },
+    {
+      "id": "shield-insurance",
+      "name": "Shield Insurance",
+      "category": "insurance",
+      "referenceHint": "12-digit policy number",
+      "referenceLength": 12,
+      "chargesSurcharge": true
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}
